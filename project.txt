@@ -1,0 +1,35 @@
+project (notebookLM like)
+This project is POC for RAG, Chatbot, Vector DB.
+user can send messages / files to the chatbot.
+chatbot will fetch related data from vector DB
+and add it to the prompt context LLM 
+
+Vector DB should store:
+- user uploaded files content
+- user messages
+- llm answers
+
+server
+- GET chatbot ui app
+- POST files upload (files content chunking & embedding & inserting to Vector DB)
+- POST chat compleations
+- GET conversation history
+
+technologies:
+- next.js (server api, client UI)
+- vector DB (Qdrant)
+- ollama (Embedding model, LLM model)
+
+docker compose for all services
+
+## Future Improvements
+After the POC works:
+
+1. PostgreSQL for conversations and users.
+2. Qdrant only for embeddings.
+3. Streaming responses (SSE/WebSocket).
+4. Hybrid search (vector + keyword).
+5. Re-ranking model.
+6. Multi-user authentication.
+7. Citations showing which document chunks were used.
+8. Background ingestion queue (BullMQ/Redis).
