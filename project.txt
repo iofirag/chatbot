@@ -1,8 +1,8 @@
-project (notebookLM like)
-This project is POC for RAG, Chatbot, Vector DB.
+RAG Chatbot (notebookLM like)
+
+
 user can send messages / files to the chatbot.
-chatbot will fetch related data from vector DB
-and add it to the prompt context LLM 
+chatbot will prompting LLM with all user question related data (as context) from vector DB (RAG)
 
 Vector DB should store:
 - user uploaded files content
@@ -22,6 +22,7 @@ technologies:
 
 docker compose for all services
 
+
 ## Future Improvements
 After the POC works:
 
@@ -33,3 +34,4 @@ After the POC works:
 6. Multi-user authentication.
 7. Citations showing which document chunks were used.
 8. Background ingestion queue (BullMQ/Redis).
+9. run windows Ollama (GPU support)
